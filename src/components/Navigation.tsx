@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from 'motion/react';
-import { Menu, X, Twitter, Send, Zap } from 'lucide-react';
+import { Menu, X, Twitter, Send, Zap, ExternalLink } from 'lucide-react';
 import { useState } from 'react';
 
 import { AppStep } from '../types';
@@ -12,34 +12,42 @@ export function Navbar({ onNavigate }: NavbarProps) {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 px-8 py-4 flex items-center justify-between bg-bg/80 backdrop-blur-xl border-b border-white/5">
-      <div className="flex items-center gap-4">
+    <header className="fixed top-0 left-0 right-0 z-50 px-6 md:px-8 py-4 flex items-center justify-between bg-bg/80 backdrop-blur-xl border-b border-white/5">
+      {/* Left: Menu */}
+      <div className="flex-1 flex items-center">
         <button 
           onClick={() => setIsOpen(!isOpen)}
           className="p-2 hover:bg-white/5 rounded-lg transition-colors text-brand"
         >
           {isOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
-
-        <div 
-          className="flex items-center gap-2 cursor-pointer group"
-          onClick={() => onNavigate('home')}
-        >
-          <div className="w-8 h-8 bg-brand rounded flex items-center justify-center font-bold text-lg italic text-white shadow-[0_0_10px_rgba(59,130,246,0.5)] group-hover:scale-105 transition-transform">
-            R
-          </div>
-          <span className="font-bold text-xl tracking-tight uppercase text-white">
-            RealFix <span className="text-brand">Hub</span>
-          </span>
-        </div>
       </div>
 
-      <nav className="hidden md:flex gap-8 text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400">
-        <button onClick={() => onNavigate('home')} className="hover:text-brand transition-colors">Explorer</button>
-        <button className="bg-white/5 hover:bg-white/10 text-white px-4 py-1.5 rounded text-[10px] transition-all border border-white/10">
-          Connect Wallet
-        </button>
-      </nav>
+      {/* Center: Logo */}
+      <div 
+        className="flex items-center gap-2 cursor-pointer group"
+        onClick={() => onNavigate('home')}
+      >
+        <div className="w-8 h-8 bg-brand rounded flex items-center justify-center font-bold text-lg italic text-white shadow-[0_0_10px_rgba(59,130,246,0.5)] group-hover:scale-105 transition-transform">
+          R
+        </div>
+        <span className="font-bold text-lg md:text-xl tracking-tight uppercase text-white whitespace-nowrap">
+          RealFix <span className="text-brand">Hub</span>
+        </span>
+      </div>
+
+      {/* Right: Analytics Button */}
+      <div className="flex-1 flex justify-end">
+        <a 
+          href="https://analytics.vgdh.io/" 
+          target="_blank" 
+          rel="noopener noreferrer"
+          className="btn-analytics whitespace-nowrap flex items-center gap-2"
+        >
+          <span>Analytics</span>
+          <ExternalLink size={12} />
+        </a>
+      </div>
 
       <AnimatePresence>
         {isOpen && (
