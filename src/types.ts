@@ -70,8 +70,8 @@ export const HUB_ITEMS: HubItem[] = [
     keyFeatures: ["Expert Curation", "Interactive Comparisons", "One-click Deployments"],
     benefits: ["Faster development", "Cost savings", "Optimized workflows"],
     tags: ["Marketplace", "Web3", "Growth"],
-    externalLink: "https://www.producthunt.com",
-    demoLink: "https://www.producthunt.com",
+    externalLink: "https://t.me/GetVerse/177601",
+    demoLink: "https://t.me/GetVerse/177601",
     sourceLink: "https://techcrunch.com/discovery-problem"
   }
 ];
